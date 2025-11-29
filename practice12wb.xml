@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 YaBrowser/25.10.0.0 Safari/537.36" version="29.2.1" pages="2">
+  <diagram name="Activity Diagram Library" id="0">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=green;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="checkCard" value="Проверка читательского билета" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="120" width="80" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="issueCard" value="Оформить билет" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;" vertex="1" parent="1">
+          <mxGeometry x="50" y="200" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="selectBook" value="Выбор книги" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;" vertex="1" parent="1">
+          <mxGeometry x="220" y="200" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="checkBook" value="Проверка доступности книги" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="chooseAnother" value="Выбрать другую книгу" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="register" value="Регистрация выдачи книги" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;" vertex="1" parent="1">
+          <mxGeometry x="220" y="400" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="receiveBook" value="Получение книги" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;" vertex="1" parent="1">
+          <mxGeometry x="220" y="500" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=red;" vertex="1" parent="1">
+          <mxGeometry x="240" y="600" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" target="checkCard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="checkCard" target="issueCard" value="Нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="checkCard" target="selectBook" value="Да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="issueCard" target="selectBook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="selectBook" target="checkBook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="checkBook" target="register" value="Да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="checkBook" target="chooseAnother" value="Нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="chooseAnother" target="selectBook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="register" target="receiveBook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="receiveBook" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Sequence Diagram Shop" id="1">
+    <mxGraphModel dx="1426" dy="792" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="swimlane;horizontal=0;startSize=20;fillColor=#DAE8FC;" value="Пользователь" vertex="1">
+          <mxGeometry height="600" width="120" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="system" parent="1" style="swimlane;horizontal=0;startSize=20;fillColor=#E1D5E7;" value="Система" vertex="1">
+          <mxGeometry height="600" width="120" x="180" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="warehouse" parent="1" style="swimlane;horizontal=0;startSize=20;fillColor=#FFE6CC;" value="Склад" vertex="1">
+          <mxGeometry height="600" width="120" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="warehouse" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" value="Подтверждение оплаты">
+          <mxGeometry relative="1" x="-1" y="-100" as="geometry">
+            <mxPoint x="100" y="90" as="offset" />
+            <mxPoint x="120" y="310" as="sourcePoint" />
+            <mxPoint x="-40" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="payment" parent="1" style="swimlane;horizontal=0;startSize=20;fillColor=#D5E8D4;" value="Платежный шлюз" vertex="1">
+          <mxGeometry height="600" width="140" x="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" source="user" style="edgeStyle=elbowEdgeStyle;rounded=0;verticalAlign=bottom;horizontal=0;" target="system" value="Войти в систему">
+          <mxGeometry relative="1" x="-1" y="-95" as="geometry">
+            <mxPoint x="-90" y="-65" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" source="user" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="system" value="Выбрать товары и добавить в корзину">
+          <mxGeometry relative="1" x="-1" y="-94" as="geometry">
+            <mxPoint x="-80" y="-44" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" source="user" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="system" value="Подтвердить заказ">
+          <mxGeometry relative="1" x="-1" y="-63" as="geometry">
+            <mxPoint x="-20" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" source="system" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="warehouse" value="Проверка наличия товаров">
+          <mxGeometry relative="1" x="-1" y="-72" as="geometry">
+            <mxPoint x="-40" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" source="warehouse" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="system" value="Все товары доступны? Да/Нет">
+          <mxGeometry relative="1" x="1" y="86" as="geometry">
+            <mxPoint x="-70" y="-36" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" source="user" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="system" value="Выбрать способ оплаты">
+          <mxGeometry relative="1" x="-1" y="-57" as="geometry">
+            <mxPoint x="-40" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" source="system" style="edgeStyle=elbowEdgeStyle;rounded=0;verticalAlign=bottom;horizontal=0;" target="payment" value="Обработка платежа? Да/Нет">
+          <mxGeometry relative="1" x="-1" y="-45" as="geometry">
+            <mxPoint x="-20" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" edge="1" parent="1" source="system" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="user" value="Отправка подтверждения заказа">
+          <mxGeometry relative="1" x="-1" y="58" as="geometry">
+            <mxPoint x="30" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" edge="1" parent="1" source="system" style="edgeStyle=elbowEdgeStyle;rounded=0;horizontal=0;" target="warehouse" value="Уведомление склада">
+          <mxGeometry relative="1" x="1" y="-71" as="geometry">
+            <mxPoint x="50" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
